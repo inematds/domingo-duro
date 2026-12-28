@@ -54,7 +54,7 @@
       equipe,
       tarefas: lista(p.tarefas).slice(0, MAX_TAREFAS).map(t => {
         t = t || {};
-        return { dia: dia(t.dia), quem: dono(t.quem), horas: horas(t.horas), oque: txt(t.oque), comece: txt(t.comece), pronto: txt(t.pronto), feita: t.feita === true };
+        return { dia: dia(t.dia), quem: dono(t.quem), horas: horas(t.horas), oque: txt(t.oque), comece: txt(t.comece), pronto: txt(t.pronto), feita: t.feita === true, adiada: t.adiada === true };
       }),
       seErrado: lista(p.seErrado).map(x => ({ se: txt(x && x.se), entao: txt(x && x.entao) })).filter(x => x.se || x.entao),
       espera: lista(p.espera).map(txt).filter(Boolean),
@@ -63,9 +63,11 @@
     };
   }
 
+  /* a pessoa já começou nesse dia? */
+  const jaComecou = (e, d) => !dia(d) || DIAS.indexOf(dia(d)) >= DIAS.indexOf(dia(e.comeca) || 'seg');
   function cargas(p) {
     return p.equipe.map(e => {
-      const usa = Math.round(p.tarefas.filter(t => t.quem && t.quem === e.nome).reduce((s, t) => s + horas(t.horas), 0) * 100) / 100;
+      const usa = Math.round(p.tarefas.filter(t => !t.adiada && t.quem && t.quem === e.nome).reduce((s, t) => s + horas(t.horas), 0) * 100) / 100;
       const tem = horas(e.horas);
       return { nome: e.nome, usa, tem, livre: Math.round(Math.max(0, tem - usa) * 100) / 100 };
     });
@@ -85,20 +87,22 @@
       vistos.add(chave(e.nome));
       if (!horas(e.horas)) falta('pessoaSemHoras', { nome: e.nome });
     });
-    if (!p.tarefas.length) falta('semTarefa');
+    if (!p.tarefas.some(t => !t.adiada)) falta('semTarefa');
     p.tarefas.forEach((t, i) => {
+      if (t.adiada) return;   // ficou para outra semana: volta no fechamento
       const d = { n: i + 1, oque: txt(t.oque) };
       if (!d.oque) return falta('tarefaSemOque', d);
       if (!txt(t.quem)) falta('tarefaSemQuem', d);
       else if (!p.equipe.some(e => e.nome === t.quem)) falta('tarefaDeFora', Object.assign({ nome: t.quem }, d));
       else if (!t.feita && p.equipe.some(e => e.nome === t.quem && e.fora)) falta('tarefaDeAusente', Object.assign({ nome: t.quem }, d));
       if (!dia(t.dia)) falta('tarefaSemDia', d);
+      else { const e = p.equipe.find(x => x.nome === t.quem); if (e && !jaComecou(e, t.dia)) falta('tarefaAntesDoInicio', Object.assign({ nome: e.nome, dia: dia(e.comeca) }, d)); }
       if (!horas(t.horas)) falta('tarefaSemHoras', d);
       if (!txt(t.comece)) falta('tarefaSemComeco', d);
       if (!txt(t.pronto)) falta('tarefaSemPronto', d);
     });
-    if (p.tarefas.length) p.equipe.forEach(e => {
-      if (txt(e.nome) && !e.fora && !p.tarefas.some(t => t.quem === e.nome && dia(t.dia) === (dia(e.comeca) || 'seg') && txt(t.oque))) falta('pessoaSemInicio', { nome: e.nome, dia: dia(e.comeca) || 'seg' });
+    if (p.tarefas.some(t => !t.adiada)) p.equipe.forEach(e => {
+      if (txt(e.nome) && !e.fora && !p.tarefas.some(t => !t.adiada && t.quem === e.nome && dia(t.dia) === (dia(e.comeca) || 'seg') && txt(t.oque))) falta('pessoaSemInicio', { nome: e.nome, dia: dia(e.comeca) || 'seg' });
     });
     cargas(p).forEach(c => {
       if (!txt(c.nome) || !c.tem) return;
@@ -114,7 +118,7 @@
 
   /* As tarefas abertas de uma pessoa, na ordem dos dias. */
   function ficha(p, nome) {
-    const dela = p.tarefas.filter(t => t.quem === nome && !t.feita && txt(t.oque));
+    const dela = p.tarefas.filter(t => t.quem === nome && !t.feita && !t.adiada && txt(t.oque));
     return DIAS.map(d => ({ dia: d, tarefas: dela.filter(t => dia(t.dia) === d) })).filter(x => x.tarefas.length);
   }
 
@@ -150,8 +154,8 @@
   /* Alguém faltou: o que ficou aberto e quem ainda tem horas. Só sugere; quem decide é a pessoa. */
   function faltou(p, nome) {
     const livres = cargas(p).filter(c => c.nome && c.nome !== nome && !p.equipe.some(e => e.nome === c.nome && e.fora));
-    return p.tarefas.map((t, i) => ({ t, i })).filter(x => x.t.quem === nome && !x.t.feita && txt(x.t.oque)).map(x => {
-      const h = horas(x.t.horas), c = livres.slice().sort((a, b) => b.livre - a.livre)[0];
+    return p.tarefas.map((t, i) => ({ t, i })).filter(x => x.t.quem === nome && !x.t.feita && !x.t.adiada && txt(x.t.oque)).map(x => {
+      const h = horas(x.t.horas), c = livres.filter(l => jaComecou(p.equipe.find(e => e.nome === l.nome), x.t.dia)).sort((a, b) => b.livre - a.livre)[0];
       if (!c || !h || c.livre < h) return { i: x.i, tarefa: x.t, para: '' };
       c.livre = Math.round((c.livre - h) * 100) / 100;
       return { i: x.i, tarefa: x.t, para: c.nome };
@@ -169,13 +173,13 @@
     const novo = { semana: somaDias(p.semana, 7), fim: [], equipe: p.equipe.map(x => Object.assign({}, x, { fora: false })), tarefas: [], seErrado: p.seErrado.map(x => Object.assign({}, x)), espera: p.espera.filter(txt), apareceu: [], paro: p.paro, folga: p.folga };
     const faltam = [];
     balanco(p).sobrou.forEach(x => {
-      if (s[x.i] === 'semana') novo.tarefas.push(Object.assign({}, x.t, { feita: false }));
+      if (s[x.i] === 'semana') novo.tarefas.push(Object.assign({}, x.t, { feita: false, adiada: false }));
       else if (s[x.i] === 'espera') novo.espera.push(txt(x.t.oque));
       else if (s[x.i] !== 'larga') faltam.push(txt(x.t.oque));
     });
     p.apareceu.forEach((o, i) => {
       if (!txt(o)) return;
-      if (a[i] === 'tarefa') novo.tarefas.push({ dia: '', quem: '', horas: 0, oque: txt(o), comece: '', pronto: '', feita: false });
+      if (a[i] === 'tarefa') novo.tarefas.push({ dia: '', quem: '', horas: 0, oque: txt(o), comece: '', pronto: '', feita: false, adiada: false });
       else if (a[i] === 'espera') novo.espera.push(txt(o));
       else if (a[i] !== 'larga') faltam.push(txt(o));
     });

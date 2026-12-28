@@ -36,11 +36,12 @@
   "tarefaSemPronto": "¿Cómo sabe la persona que “{oque}” está listo?",
   "pessoaSemInicio": "{nome} llega el {dia} sin saber qué hacer. Dale una tarea para ese día.",
   "pessoaCheia": "{nome} tiene {tem} h y recibió {usa} h. Quita o pasa alguna tarea.",
-  "pessoaApertada": "{nome} tiene {usa} h ocupadas de {tem} h. Con un solo imprevisto, la semana ya no alcanza.",
+  "pessoaApertada": "{nome} tiene {usa} h ocupadas de {tem} h. Queda poco espacio para un imprevisto.",
   "semPlanoB": "Escribe al menos un “si algo sale mal, entonces…”.",
   "semParada": "¿A qué hora dejas de planear el domingo?",
   "semFolga": "¿Cuándo es tu descanso esta semana?",
-  "tarefaDeAusente": "“{oque}” la tiene {nome}, que está fuera esta semana."
+  "tarefaDeAusente": "“{oque}” la tiene {nome}, que está fuera esta semana.",
+  "tarefaAntesDoInicio": "“{oque}” queda antes del día en que empieza {nome} ({dia}). Cambia el día o la persona."
  },
  "ui": {
   "titulo": "Domingo Duro: planificador de la semana",
@@ -110,7 +111,7 @@
   "irSegunda": "Ver los mensajes del lunes",
   "verTudo": "y {n} más",
   "seT": "El mensaje de cada persona",
-  "seS": "Copia y envía el lunes, cuando la persona empieza a trabajar. El domingo es tuyo, no del equipo.",
+  "seS": "Copia y envía el día en que cada persona empieza a trabajar. El domingo es tuyo, no del equipo.",
   "seFalta": "Los mensajes aparecen cuando el plan esté completo. Falta:",
   "voltarDomingo": "Volver y completar",
   "copiar": "Copiar el mensaje",
@@ -128,7 +129,7 @@
   "faS": "Elige a la persona. El planificador muestra qué quedó pendiente y quién todavía tiene horas.",
   "faNada": "{nome} no tiene tareas pendientes.",
   "faPara": "{para} todavía tiene horas para esto.",
-  "faNinguem": "Nadie tiene horas libres. Déjalo para otra semana o quita otra cosa.",
+  "faNinguem": "Nadie que trabaje ese día tiene horas libres. Déjalo para otra semana o cambia el día.",
   "passar": "Pasar a {para}",
   "casos": "Lo que acordaste para cuando algo salga mal",
   "fsT": "{feitas} de {total} tareas listas",
@@ -158,7 +159,12 @@
   "naoSalvou": "Este navegador no está guardando el plan. Descarga el archivo antes de cerrar.",
   "rodape": "Kit gratuito de INEMA.CLUB. Lo que escribes no sale de este dispositivo.",
   "estaFora": "{nome} está fuera esta semana.",
-  "voltou": "Ya volvió"
+  "voltou": "Ya volvió",
+  "mandeNa": "Envíalo el {dia}",
+  "adiar": "Dejar para otra semana",
+  "adiada": "Quedó para otra semana. Vuelve cuando cierres esta.",
+  "trazerDeVolta": "Traer de vuelta",
+  "irNovas": "Ver los mensajes nuevos"
  },
  "exemplo": {
   "semana": "2027-01-04",

@@ -72,6 +72,19 @@ test('alguém faltou: sugere quem tem horas, sem mudar o plano', () => {
   p.tarefas[2].feita = true; assert.equal(M.faltou(p, 'Bruno').length, 1);
   p.equipe[0].horas = 7; p.equipe[1].horas = 6; assert.equal(M.faltou(p, 'Bruno')[0].para, '');
 });
+test('sugestão e plano respeitam o dia em que a pessoa começa', () => {
+  const p = novo();
+  assert.deepEqual(M.faltou(p, 'Ana').map(x => [x.tarefa.dia, x.para]), [['seg', 'Carla'], ['qua', 'Bruno']]);
+  assert.deepEqual(M.faltou(p, 'Carla').map(x => [x.tarefa.dia, x.para]), [['seg', 'Ana'], ['sex', 'Bruno']]);
+  p.tarefas[0].quem = 'Bruno'; assert.ok(faltas(p).includes('tarefaAntesDoInicio'));
+});
+test('tarefa adiada libera as mensagens, não gasta horas e volta no fechamento', () => {
+  const p = novo(); p.equipe[2].fora = true; p.tarefas[2].quem = 'Ana'; assert.deepEqual(faltas(p), ['tarefaDeAusente']);
+  p.tarefas[4].adiada = true; assert.deepEqual(faltas(p), []); assert.equal(M.cargas(p)[2].usa, 0);
+  assert.ok(M.balanco(p).sobrou.some(x => x.i === 4));
+  const n = M.proximaSemana(p, { sobrou: { 0: 'larga', 1: 'larga', 2: 'larga', 3: 'larga', 4: 'semana', 5: 'larga' } }).plano; assert.equal(n.tarefas[0].adiada, false); assert.equal(n.tarefas[0].quem, 'Bruno');
+  const v = novo(); v.tarefas.forEach(t => { t.adiada = true; }); assert.ok(faltas(v).includes('semTarefa'));
+});
 test('quem está fora não trava o plano, não recebe mensagem nem tarefa', () => {
   const p = novo(); p.equipe[2].fora = true;
   assert.deepEqual(faltas(p), ['tarefaDeAusente', 'tarefaDeAusente']);

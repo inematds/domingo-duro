@@ -36,11 +36,12 @@
   "tarefaSemPronto": "Como a pessoa sabe que “{oque}” está pronto?",
   "pessoaSemInicio": "{nome} chega na {dia} sem saber o que fazer. Dê uma tarefa para esse dia.",
   "pessoaCheia": "{nome} tem {tem} h e recebeu {usa} h. Tire ou passe alguma tarefa.",
-  "pessoaApertada": "{nome} está com {usa} h das {tem} h. Um imprevisto já estoura a semana.",
+  "pessoaApertada": "{nome} está com {usa} h das {tem} h. Sobra pouco para um imprevisto.",
   "semPlanoB": "Escreva pelo menos um “se der errado, então…”.",
   "semParada": "A que horas você para de planejar no domingo?",
   "semFolga": "Quando é o seu descanso nesta semana?",
-  "tarefaDeAusente": "“{oque}” está com {nome}, que está fora nesta semana."
+  "tarefaDeAusente": "“{oque}” está com {nome}, que está fora nesta semana.",
+  "tarefaAntesDoInicio": "“{oque}” fica antes do dia em que {nome} começa ({dia}). Mude o dia ou a pessoa."
  },
  "ui": {
   "titulo": "Domingo Duro: planejador da semana",
@@ -110,7 +111,7 @@
   "irSegunda": "Ver as mensagens de segunda",
   "verTudo": "e mais {n}",
   "seT": "A mensagem de cada pessoa",
-  "seS": "Copie e mande na segunda, quando a pessoa começa a trabalhar. O domingo é seu, não da equipe.",
+  "seS": "Copie e mande no dia em que a pessoa começa a trabalhar. O domingo é seu, não da equipe.",
   "seFalta": "As mensagens aparecem quando o plano estiver completo. Falta:",
   "voltarDomingo": "Voltar e completar",
   "copiar": "Copiar a mensagem",
@@ -128,7 +129,7 @@
   "faS": "Escolha a pessoa. O planejador mostra o que ficou aberto e quem ainda tem horas.",
   "faNada": "{nome} não tem tarefa aberta.",
   "faPara": "{para} ainda tem horas para isto.",
-  "faNinguem": "Ninguém tem horas livres. Deixe para a outra semana ou tire outra coisa.",
+  "faNinguem": "Ninguém que já está trabalhando nesse dia tem horas livres. Deixe para outra semana ou mude o dia.",
   "passar": "Passar para {para}",
   "casos": "O que você combinou para quando der errado",
   "fsT": "{feitas} de {total} tarefas prontas",
@@ -158,7 +159,12 @@
   "naoSalvou": "Este navegador não está guardando o plano. Baixe o arquivo antes de fechar.",
   "rodape": "Kit gratuito do INEMA.CLUB. O que você escreve não sai deste aparelho.",
   "estaFora": "{nome} está fora nesta semana.",
-  "voltou": "Voltou"
+  "voltou": "Voltou",
+  "mandeNa": "Mande na {dia}",
+  "adiar": "Deixar para outra semana",
+  "adiada": "Ficou para outra semana. Ela volta quando você fechar esta.",
+  "trazerDeVolta": "Trazer de volta",
+  "irNovas": "Ver as mensagens novas"
  },
  "exemplo": {
   "semana": "2027-01-04",

@@ -36,11 +36,12 @@
   "tarefaSemPronto": "How will the person know “{oque}” is done?",
   "pessoaSemInicio": "On {dia}, {nome} will show up not knowing what to do. Add a task for that day.",
   "pessoaCheia": "{nome} has {tem} h and got {usa} h. Remove or reassign a task.",
-  "pessoaApertada": "{nome} is at {usa} h of {tem} h. One surprise will blow up the week.",
+  "pessoaApertada": "{nome} is at {usa} h of {tem} h. There's little room for a surprise.",
   "semPlanoB": "Write at least one “if this goes wrong, then…”.",
   "semParada": "What time do you stop planning on Sunday?",
   "semFolga": "When is your time off this week?",
-  "tarefaDeAusente": "“{oque}” is assigned to {nome}, who's out this week."
+  "tarefaDeAusente": "“{oque}” is assigned to {nome}, who's out this week.",
+  "tarefaAntesDoInicio": "“{oque}” comes before the day {nome} starts ({dia}). Change the day or the person."
  },
  "ui": {
   "titulo": "Domingo Duro: weekly planner",
@@ -110,7 +111,7 @@
   "irSegunda": "See Monday's messages",
   "verTudo": "and {n} more",
   "seT": "Each person's message",
-  "seS": "Copy and send it on Monday, when the person starts work. Sunday is your time, not the team's.",
+  "seS": "Copy and send it on the day each person starts work. Sunday is your time, not the team's.",
   "seFalta": "The messages show up when the plan is complete. Still needed:",
   "voltarDomingo": "Go back and finish",
   "copiar": "Copy message",
@@ -128,7 +129,7 @@
   "faS": "Choose the person. The planner shows what's still open and who has hours left.",
   "faNada": "{nome} has no open tasks.",
   "faPara": "{para} still has hours for this.",
-  "faNinguem": "No one has free hours. Leave it for another week or drop something else.",
+  "faNinguem": "No one working that day has free hours. Leave it for another week or change the day.",
   "passar": "Give it to {para}",
   "casos": "Your backup plans for when things go wrong",
   "fsT": "{feitas} of {total} tasks done",
@@ -158,7 +159,12 @@
   "naoSalvou": "This browser isn't saving your plan. Download the file before you close it.",
   "rodape": "Free kit from INEMA.CLUB. What you write never leaves this device.",
   "estaFora": "{nome} is out this week.",
-  "voltou": "Back again"
+  "voltou": "Back again",
+  "mandeNa": "Send on {dia}",
+  "adiar": "Leave it for another week",
+  "adiada": "Left for another week. It comes back when you close this one.",
+  "trazerDeVolta": "Bring it back",
+  "irNovas": "See the new messages"
  },
  "exemplo": {
   "semana": "2027-01-04",
