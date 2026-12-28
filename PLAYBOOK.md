@@ -75,7 +75,7 @@ node testes/montar.mjs                    # gera app/textos.js e exemplo/semana.
 node --test testes/motor.test.mjs
 ```
 
-Conferência: a saída termina com `pass 18` e `fail 0`.
+Conferência: a saída termina com `pass 19` e `fail 0`.
 
 ### Passo 4 — O conferidor de terminal (⚙️ script)
 

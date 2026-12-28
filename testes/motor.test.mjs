@@ -85,6 +85,11 @@ test('tarefa adiada libera as mensagens, não gasta horas e volta no fechamento'
   const n = M.proximaSemana(p, { sobrou: { 0: 'larga', 1: 'larga', 2: 'larga', 3: 'larga', 4: 'semana', 5: 'larga' } }).plano; assert.equal(n.tarefas[0].adiada, false); assert.equal(n.tarefas[0].quem, 'Bruno');
   const v = novo(); v.tarefas.forEach(t => { t.adiada = true; }); assert.ok(faltas(v).includes('semTarefa'));
 });
+test('mensagem refeita depois do dia de começar é para mandar agora', () => {
+  const p = novo(), [carla, , bruno] = p.equipe;
+  assert.equal(M.jaPassou(p, carla, new Date(2027, 0, 3)), false); assert.equal(M.jaPassou(p, carla, new Date(2027, 0, 4, 23)), false);
+  assert.equal(M.jaPassou(p, carla, new Date(2027, 0, 5)), true); assert.equal(M.jaPassou(p, bruno, new Date(2027, 0, 5)), false); assert.equal(M.jaPassou(p, bruno, new Date(2027, 0, 6)), true);
+});
 test('quem está fora não trava o plano, não recebe mensagem nem tarefa', () => {
   const p = novo(); p.equipe[2].fora = true;
   assert.deepEqual(faltas(p), ['tarefaDeAusente', 'tarefaDeAusente']);

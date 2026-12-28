@@ -65,6 +65,8 @@
 
   /* a pessoa já começou nesse dia? */
   const jaComecou = (e, d) => !dia(d) || DIAS.indexOf(dia(d)) >= DIAS.indexOf(dia(e.comeca) || 'seg');
+  /* o dia de começar já passou? então a mensagem é para agora */
+  const jaPassou = (p, e, hoje) => iso(hoje) > somaDias(p.semana, DIAS.indexOf(dia(e.comeca) || 'seg'));
   function cargas(p) {
     return p.equipe.map(e => {
       const usa = Math.round(p.tarefas.filter(t => !t.adiada && t.quem && t.quem === e.nome).reduce((s, t) => s + horas(t.horas), 0) * 100) / 100;
@@ -186,5 +188,5 @@
     return { plano: novo, faltam };
   }
 
-  return { DIAS, MAX_FIM, RESERVA, vazio, normaliza, conferir, pronto, cargas, ficha, recebem, mensagem, recado, dataCurta, numero, troca, faltou, balanco, proximaSemana, proximaSegunda, segundaDe, somaDias, data, horas, chave, txt };
+  return { DIAS, MAX_FIM, RESERVA, vazio, normaliza, conferir, pronto, cargas, ficha, jaPassou, recebem, mensagem, recado, dataCurta, numero, troca, faltou, balanco, proximaSemana, proximaSegunda, segundaDe, somaDias, data, horas, chave, txt };
 });

@@ -164,7 +164,8 @@
   "adiar": "Leave it for another week",
   "adiada": "Left for another week. It comes back when you close this one.",
   "trazerDeVolta": "Bring it back",
-  "irNovas": "See the new messages"
+  "irNovas": "See the new messages",
+  "mandeAgora": "Send now: the week has already started"
  },
  "exemplo": {
   "semana": "2027-01-04",

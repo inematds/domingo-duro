@@ -31,7 +31,7 @@ Este kit serve para você decidir a semana no domingo e entregar, na segunda, a 
 | `prompts/planejar.md` | o pedido para a sua IA fazer as perguntas e montar o plano |
 | `exemplo/semana.json` | a semana inventada de uma doceria com três pessoas |
 | `conferir.mjs` | as mesmas regras pelo terminal, para a IA ou um técnico |
-| `testes/` | 18 testes das regras |
+| `testes/` | 19 testes das regras |
 | `PLAYBOOK.md` | como montar o kit do zero |
 
 ## O processo, do início ao fim

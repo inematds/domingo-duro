@@ -27,7 +27,7 @@
   const num = n => M.numero(n, T);
   const campo = (rotulo, valor, fn, at) => h('label', {}, rotulo, h('input', Object.assign({ value: valor, 'aria-label': rotulo, oninput: e => { fn(e.target.value); mexeu(); } }, at)));
   const escolha = (rotulo, valor, ops, fn, cls) => { const s = h('select', { class: cls, 'aria-label': rotulo, onchange: e => { fn(e.target.value); mexeu(); } }, ops.map(([v, t]) => h('option', { value: v }, t))); s.value = valor; return h('label', {}, rotulo, s); };
-  const tira = (nome, fn) => h('button', { type: 'button', class: 'x', 'aria-label': U.apagar + (nome ? ': ' + nome : ''), title: U.apagar, onclick: () => { fn(); escolhas = { sobrou: {}, apareceu: {} }; salva(); desenha(); } }, '×');
+  const tira = (nome, fn) => h('button', { type: 'button', class: 'x', 'aria-label': U.apagar + (nome ? ': ' + nome : ''), title: U.apagar, onclick: () => { fn(); salva(); desenha(); } }, '×');
   function mexeu() { salva(); painel(); }
   function soma(fn, foco) { fn(); salva(); desenha(); const x = document.querySelectorAll(foco); if (x.length) x[x.length - 1].focus(); }
   const bloco = (t, s, ...f) => h('section', { class: 'bl' }, h('h2', {}, t), h('p', { class: 'sub' }, s), ...f);
@@ -50,7 +50,7 @@
         e.fora && h('p', { class: 'nota lin', style: 'grid-column:1/-1;margin:0' }, M.troca(U.estaFora, { nome: e.nome }), bt(U.voltou, () => { e.fora = false; salva(); desenha(); }, 'g p')))),
         bt(U.maisPessoa, () => soma(() => p.equipe.push({ nome: '', horas: 0, comeca: 'seg', fora: false }), '.f-nome'), 'g p')),
       bloco(U.taT, U.taS, p.tarefas.map((t, i) => t.adiada ? h('div', { class: 'tar lin' }, h('span', { style: 'flex:1 1 220px;min-width:0' }, h('b', {}, t.oque), h('br'), U.adiada), bt(U.trazerDeVolta, () => { t.adiada = false; salva(); desenha(); }, 'g p')) : h('div', { class: 'tar' },
-        h('div', { class: 'l1' }, campo((i + 1) + '. ' + U.oque, t.oque, v => { t.oque = v; }, { class: 'f-tar' }), tira(t.oque, () => p.tarefas.splice(i, 1))),
+        h('div', { class: 'l1' }, campo((i + 1) + '. ' + U.oque, t.oque, v => { t.oque = v; }, { class: 'f-tar' }), tira(t.oque, () => { p.tarefas.splice(i, 1); escolhas.sobrou = {}; })),
         h('div', { class: 'l2' }, escolha(U.quem, t.quem, pessoas(), v => { t.quem = v; }, 'f-quem'), escolha(U.dia, t.dia, [['', U.escolha], ...dias()], v => { t.dia = v; }), campo(U.horas, t.horas || '', v => { t.horas = M.horas(v); }, { type: 'number', min: 0, step: 0.5, inputmode: 'decimal' })),
         h('div', { class: 'l3' }, campo(U.comecePor, t.comece, v => { t.comece = v; }), campo(U.prontoQuando, t.pronto, v => { t.pronto = v; })))),
         bt(U.maisTarefa, () => soma(() => p.tarefas.push({ dia: '', quem: p.equipe.length === 1 ? p.equipe[0].nome : '', horas: 0, oque: '', comece: '', pronto: '', feita: false, adiada: false }), '.f-tar'), 'g p')),
@@ -81,7 +81,7 @@
           try { await navigator.clipboard.writeText(m); b.textContent = '✓ ' + U.copiado; } catch (err) { const s = getSelection(); s.selectAllChildren(pre); b.textContent = U.copieMao; }
           setTimeout(() => { b.textContent = U.copiar; }, 2500);
         });
-        return h('article', { class: 'fic' }, h('h3', {}, e.nome), h('p', { class: 'nota nao-imprime', style: 'margin:-6px 0 12px' }, M.troca(U.mandeNa, { dia: T.dias[e.comeca] })), pre, b);
+        return h('article', { class: 'fic' }, h('h3', {}, e.nome), h('p', { class: 'nota nao-imprime', style: 'margin:-6px 0 12px' }, M.jaPassou(p, e, new Date()) ? U.mandeAgora : M.troca(U.mandeNa, { dia: T.dias[e.comeca] })), pre, b);
       })));
   }
 
@@ -93,7 +93,7 @@
       bloco(U.duT, U.duS, t.length ? t.map(o => { const c = h('input', { type: 'checkbox', checked: o.x.feita, onchange: e => { o.x.feita = e.target.checked; linha.classList.toggle('ok', o.x.feita); salva(); if (ausente) falta(); } }); const linha = h('label', { class: 'mar' + (o.x.feita ? ' ok' : '') }, c, h('span', {}, h('b', {}, o.x.oque), h('small', {}, [T.dias[o.x.dia], o.x.quem].filter(Boolean).join(' · ')), h('small', {}, o.x.pronto && U.prontoQuando + ': ' + o.x.pronto))); return linha; }) : h('p', { class: 'nota' }, U.duVazio)),
       nomes.length > 0 && bloco(U.faT, U.faS, h('select', { id: 'ausente', style: 'max-width:300px', 'aria-label': U.faT, onchange: e => { ausente = e.target.value; falta(); } }, h('option', { value: '' }, U.escolha), nomes.map(n => h('option', { value: n, selected: n === ausente }, n))), h('div', { id: 'faltou', 'aria-live': 'polite' })),
       casos.length > 0 && bloco(U.casos, '', h('ul', {}, casos.map(x => h('li', {}, x.se + ' → ' + x.entao)))),
-      bloco(U.apT, U.apS, p.apareceu.map((v, i) => h('div', { class: 'item i1' }, h('input', { class: 'f-apa', value: v, placeholder: U.apP, 'aria-label': U.apareceuT + ' ' + (i + 1), oninput: e => { p.apareceu[i] = e.target.value; salva(); } }), tira(v, () => { p.apareceu.splice(i, 1); }))), bt(U.maisApareceu, () => soma(() => p.apareceu.push(''), '.f-apa'), 'g p')));
+      bloco(U.apT, U.apS, p.apareceu.map((v, i) => h('div', { class: 'item i1' }, h('input', { class: 'f-apa', value: v, placeholder: U.apP, 'aria-label': U.apareceuT + ' ' + (i + 1), oninput: e => { p.apareceu[i] = e.target.value; salva(); } }), tira(v, () => { p.apareceu.splice(i, 1); escolhas.apareceu = {}; }))), bt(U.maisApareceu, () => soma(() => p.apareceu.push(''), '.f-apa'), 'g p')));
   }
   function falta() {
     const o = $('faltou'); if (!o) return; if (!ausente) return o.replaceChildren();
