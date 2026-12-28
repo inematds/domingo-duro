@@ -1,0 +1,90 @@
+{
+ "semana": "2027-01-04",
+ "fim": [
+  "Todas as encomendas entregues no dia combinado",
+  "Preço novo dos bolos na vitrine e no WhatsApp"
+ ],
+ "equipe": [
+  {
+   "nome": "Carla",
+   "horas": 30,
+   "comeca": "seg"
+  },
+  {
+   "nome": "Ana",
+   "horas": 30,
+   "comeca": "seg"
+  },
+  {
+   "nome": "Bruno",
+   "horas": 40,
+   "comeca": "ter"
+  }
+ ],
+ "tarefas": [
+  {
+   "dia": "seg",
+   "quem": "Carla",
+   "horas": 3,
+   "oque": "Fechar o preço novo de cada bolo",
+   "comece": "a planilha de custo de dezembro",
+   "pronto": "os 12 bolos têm preço na lista"
+  },
+  {
+   "dia": "seg",
+   "quem": "Ana",
+   "horas": 2,
+   "oque": "Confirmar as encomendas da semana",
+   "comece": "a encomenda de data mais próxima",
+   "pronto": "cada cliente respondeu com dia e hora"
+  },
+  {
+   "dia": "ter",
+   "quem": "Bruno",
+   "horas": 6,
+   "oque": "Assar as bases de quarta e quinta",
+   "comece": "a lista que a Ana confirmou na segunda",
+   "pronto": "todas as bases embaladas e com etiqueta"
+  },
+  {
+   "dia": "qua",
+   "quem": "Ana",
+   "horas": 4,
+   "oque": "Trocar os preços na vitrine e no WhatsApp",
+   "comece": "a lista que a Carla fechou",
+   "pronto": "nenhum preço antigo aparece"
+  },
+  {
+   "dia": "qui",
+   "quem": "Bruno",
+   "horas": 8,
+   "oque": "Montar e decorar as encomendas de sexta",
+   "comece": "o bolo de dois andares",
+   "pronto": "foto de cada bolo no grupo"
+  },
+  {
+   "dia": "sex",
+   "quem": "Carla",
+   "horas": 4,
+   "oque": "Entregar as encomendas de sexta",
+   "comece": "a entrega mais longe",
+   "pronto": "cada cliente recebeu e pagou"
+  }
+ ],
+ "seErrado": [
+  {
+   "se": "o Bruno faltar",
+   "entao": "a Carla monta os bolos e o preço novo fica para a outra semana"
+  },
+  {
+   "se": "acabar o chocolate",
+   "entao": "a Ana compra no mercado da esquina e guarda a nota"
+  }
+ ],
+ "espera": [
+  "Trocar as fotos do site"
+ ],
+ "apareceu": [],
+ "paro": "12:00",
+ "folga": "quarta à tarde"
+}

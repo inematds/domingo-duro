@@ -1,0 +1,5 @@
+# planos de verdade são seus: não vão para o repositório
+semanas/
+domingo-duro-*.json
+fichas/
+node_modules/
