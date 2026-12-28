@@ -53,7 +53,7 @@
   "h1b": "On Monday, everyone already knows.",
   "lead": "Fill in the week, see what's missing, and copy each person's message. What you write stays only on this device.",
   "verExemplo": "See a sample plan",
-  "exemploAviso": "This is a made-up example of a sweet shop with three people. Play around: nothing here gets saved.",
+  "exemploAviso": "This is a made-up example of a bakery with three people. Play around: nothing here gets saved.",
   "voltarMeu": "Back to my plan",
   "usarExemplo": "Use as a starting point",
   "trocarCerteza": "This will replace the plan you already wrote.",
@@ -165,7 +165,8 @@
   "adiada": "Left for another week. It comes back when you close this one.",
   "trazerDeVolta": "Bring it back",
   "irNovas": "See the new messages",
-  "mandeAgora": "Send now: the week has already started"
+  "mandeAgora": "Send now: the week has already started",
+  "semanaAcabou": "This week is over: don't send it. Close it in “End of the week”."
  },
  "exemplo": {
   "semana": "2027-01-04",

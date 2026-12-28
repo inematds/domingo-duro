@@ -1,0 +1,90 @@
+{
+ "semana": "2027-01-04",
+ "fim": [
+  "Todos los pedidos entregados el día acordado",
+  "Precio nuevo de los pasteles en la vitrina y en WhatsApp"
+ ],
+ "equipe": [
+  {
+   "nome": "Carla",
+   "horas": 30,
+   "comeca": "seg"
+  },
+  {
+   "nome": "Ana",
+   "horas": 30,
+   "comeca": "seg"
+  },
+  {
+   "nome": "Bruno",
+   "horas": 40,
+   "comeca": "ter"
+  }
+ ],
+ "tarefas": [
+  {
+   "dia": "seg",
+   "quem": "Carla",
+   "horas": 3,
+   "oque": "Definir el precio nuevo de cada pastel",
+   "comece": "la hoja de costos de diciembre",
+   "pronto": "los 12 pasteles tienen precio en la lista"
+  },
+  {
+   "dia": "seg",
+   "quem": "Ana",
+   "horas": 2,
+   "oque": "Confirmar los pedidos de la semana",
+   "comece": "el pedido con la fecha más cercana",
+   "pronto": "cada cliente respondió con día y hora"
+  },
+  {
+   "dia": "ter",
+   "quem": "Bruno",
+   "horas": 6,
+   "oque": "Hornear las bases del miércoles y jueves",
+   "comece": "la lista que Ana confirmó el lunes",
+   "pronto": "todas las bases empacadas y con etiqueta"
+  },
+  {
+   "dia": "qua",
+   "quem": "Ana",
+   "horas": 4,
+   "oque": "Cambiar los precios en la vitrina y en WhatsApp",
+   "comece": "la lista que definió Carla",
+   "pronto": "no aparece ningún precio viejo"
+  },
+  {
+   "dia": "qui",
+   "quem": "Bruno",
+   "horas": 8,
+   "oque": "Armar y decorar los pedidos del viernes",
+   "comece": "el pastel de dos pisos",
+   "pronto": "foto de cada pastel en el grupo"
+  },
+  {
+   "dia": "sex",
+   "quem": "Carla",
+   "horas": 4,
+   "oque": "Entregar los pedidos del viernes",
+   "comece": "la entrega más lejana",
+   "pronto": "cada cliente recibió y pagó"
+  }
+ ],
+ "seErrado": [
+  {
+   "se": "Bruno falta",
+   "entao": "Carla arma los pasteles y el precio nuevo queda para otra semana"
+  },
+  {
+   "se": "se acaba el chocolate",
+   "entao": "Ana compra en la tienda de la esquina y guarda el recibo"
+  }
+ ],
+ "espera": [
+  "Cambiar las fotos del sitio web"
+ ],
+ "apareceu": [],
+ "paro": "12:00",
+ "folga": "miércoles en la tarde"
+}

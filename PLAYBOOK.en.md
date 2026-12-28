@@ -1,6 +1,6 @@
 # Playbook: build Domingo Duro from scratch
 
-**🇧🇷 [Português](PLAYBOOK.en.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)**
+**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)**
 
 ## 1. What you're going to build
 
@@ -34,9 +34,9 @@ meu-planejador/
 │   ├── pagina.js     the screen
 │   └── index.html    the page and the styling
 ├── textos/           pt.json, en.json, es.json
-├── exemplo/          semana.json, generated
+├── exemplo/          the example in 3 languages, generated
 ├── testes/           montar.mjs and motor.test.mjs
-├── prompts/          planejar.md, the request for the AI
+├── prompts/          planejar.en.md, the request for the AI
 └── conferir.mjs      the rules from the terminal
 ```
 
@@ -71,7 +71,7 @@ Check: `node -e "const M=require('./app/motor.js');console.log(M.conferir(M.vazi
 Or use the kit's: `cp ../kit/testes/*.mjs testes/ && cp ../kit/conferir.mjs .`
 
 ```bash
-node testes/montar.mjs                    # generates app/textos.js and exemplo/semana.json
+node testes/montar.mjs                    # generates app/textos.js and exemplo/
 node --test testes/motor.test.mjs
 ```
 
@@ -80,10 +80,10 @@ Check: the output ends with `pass 19` and `fail 0`.
 ### Step 4: The terminal checker (⚙️ script)
 
 ```bash
-node conferir.mjs exemplo/semana.json --fichas fichas
+node conferir.mjs exemplo/semana.en.json --fichas fichas --idioma en
 ```
 
-Check: `✓ Pronto para a segunda` (✓ Ready for Monday) and three files in `fichas/`. Delete the text in the `pronto` field of one task in the example and run it again: it points out the task and writes nothing.
+Check: `✓ Ready for Monday` and three files in `fichas/`. Delete the text in the `pronto` field of one task in the example and run it again: it points out the task and writes nothing.
 
 ### Step 5: The screen (🤖)
 
@@ -91,12 +91,12 @@ Check: `✓ Pronto para a segunda` (✓ Ready for Monday) and three files in `fi
 
 Or use the kit's: `cp ../kit/app/index.html ../kit/app/pagina.js app/`
 
-Check: open `app/index.html`, tap “See a sample plan” and then “See Monday's messages”. Carla, Ana and Bruno show up.
+Check: open `app/index.html?l=en`, tap “See a sample plan” and then “See Monday's messages”. Carla, Ana and Bruno show up.
 
 ### Step 6: The request for the AI (🧠)
 
 ```bash
-cp ../kit/prompts/planejar.md prompts/
+cp ../kit/prompts/planejar.en.md prompts/
 ```
 
 Paste the request into an AI, answer the questions and paste the plan into “Save or load a plan”.

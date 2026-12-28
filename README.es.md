@@ -15,7 +15,7 @@ Quieres llegar al lunes con la semana decidida y cada persona ya trabajando. Dom
 
 ## Pídeselo a tu IA
 
-Copia el pedido de [`prompts/planejar.md`](prompts/planejar.md) y pégalo en la IA que ya usas. Te pregunta una cosa a la vez y te devuelve el plan listo para pegar en el planificador.
+Copia el pedido de [`prompts/planejar.es.md`](prompts/planejar.es.md) y pégalo en la IA que ya usas. Te pregunta una cosa a la vez y te devuelve el plan listo para pegar en el planificador.
 
 ## Cuánto cuesta
 
@@ -28,11 +28,11 @@ Este kit sirve para que decidas la semana el domingo y entregues, el lunes, la t
 | Pieza | Para qué sirve |
 |---|---|
 | `app/` | el planificador: revisa el plan, suma las horas, escribe los mensajes, ayuda cuando alguien falta y cierra la semana |
-| `prompts/planejar.md` | el pedido para que tu IA haga las preguntas y arme el plan |
-| `exemplo/semana.json` | la semana inventada de una repostería con tres personas |
+| `prompts/planejar.es.md` | el pedido para que tu IA haga las preguntas y arme el plan |
+| `exemplo/semana.es.json` | la semana inventada de una repostería con tres personas |
 | `conferir.mjs` | las mismas reglas desde la terminal, para la IA o un técnico |
 | `testes/` | 19 pruebas de las reglas |
-| `PLAYBOOK.md` | cómo armar el kit desde cero |
+| `PLAYBOOK.es.md` | cómo armar el kit desde cero |
 
 ## El proceso, de principio a fin
 
@@ -40,7 +40,7 @@ Quién lo hace: 🧠 tú · ⚙️ el planificador · 🤖 tu IA (opcional).
 
 | # | Paso | Dónde | Quién |
 |---|---|---|---|
-| 1 | Decidir de uno a tres resultados para la semana | app, “El domingo” | 🧠 (o 🤖 con `prompts/planejar.md`) |
+| 1 | Decidir de uno a tres resultados para la semana | app, “El domingo” | 🧠 (o 🤖 con `prompts/planejar.es.md`) |
 | 2 | Dar a cada persona tarea, día, horas, comienzo y final | app, “El domingo” | 🧠 |
 | 3 | Escribir el “si algo sale mal”, la hora de terminar y el descanso | app, “El domingo” | 🧠 |
 | 4 | Revisar qué falta y las horas | app, panel lateral; o `node conferir.mjs plano.json` | ⚙️ |
@@ -59,13 +59,12 @@ git clone https://github.com/inematds/domingo-duro
 cd domingo-duro
 ```
 
-Abre `app/index.html` en el navegador. Funciona sin servidor y sin internet (sin internet, solo cambia la tipografía).
+Abre `app/index.html?l=es` en el navegador. Funciona sin servidor y sin internet (sin internet, solo cambia la tipografía).
 
 Desde la terminal, con Node.js 20 o más reciente (probado con la versión 24, en Linux):
 
 ```bash
-node conferir.mjs exemplo/semana.json --fichas fichas              # guarda un mensaje por persona
-node conferir.mjs exemplo/semana.json --idioma en                  # avisos en inglés (o es)
+node conferir.mjs exemplo/semana.es.json --fichas fichas --idioma es   # guarda un mensaje por persona
 ```
 
 Salida `0` = listo para el lunes, `1` = falta algo (y no se guarda ningún mensaje), `2` = archivo u opción incorrectos.
@@ -79,7 +78,7 @@ Salida `0` = listo para el lunes, `1` = falta algo (y no se guarda ningún mensa
 
 ### Formato del plan
 
-Consulta [`exemplo/semana.json`](exemplo/semana.json). Los nombres de los campos y los días (`seg` a `dom`) están en portugués en los tres idiomas.
+Consulta [`exemplo/semana.es.json`](exemplo/semana.es.json). Los nombres de los campos y los días (`seg` a `dom`) están en portugués en los tres idiomas.
 
 ### Pruebas
 

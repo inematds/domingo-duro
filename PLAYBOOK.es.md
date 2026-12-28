@@ -1,6 +1,6 @@
 # Playbook — construir Domingo Duro desde cero
 
-**🇧🇷 [Português](PLAYBOOK.es.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)**
+**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)**
 
 ## 1. Qué vas a construir
 
@@ -34,9 +34,9 @@ meu-planejador/
 │   ├── pagina.js     la pantalla
 │   └── index.html    la página y el estilo
 ├── textos/           pt.json, en.json, es.json
-├── exemplo/          semana.json, generado
+├── exemplo/          el ejemplo en 3 idiomas, generado
 ├── testes/           montar.mjs y motor.test.mjs
-├── prompts/          planejar.md, el pedido para la IA
+├── prompts/          planejar.es.md, el pedido para la IA
 └── conferir.mjs      las reglas desde la terminal
 ```
 
@@ -71,7 +71,7 @@ Comprobación: `node -e "const M=require('./app/motor.js');console.log(M.conferi
 O usa los del kit: `cp ../kit/testes/*.mjs testes/ && cp ../kit/conferir.mjs .`
 
 ```bash
-node testes/montar.mjs                    # genera app/textos.js y exemplo/semana.json
+node testes/montar.mjs                    # genera app/textos.js y exemplo/
 node --test testes/motor.test.mjs
 ```
 
@@ -80,10 +80,10 @@ Comprobación: la salida termina con `pass 19` y `fail 0`.
 ### Paso 4 — El revisor de terminal (⚙️ script)
 
 ```bash
-node conferir.mjs exemplo/semana.json --fichas fichas
+node conferir.mjs exemplo/semana.es.json --fichas fichas --idioma es
 ```
 
-Comprobación: `✓ Pronto para a segunda` (Listo para el lunes) y tres archivos en `fichas/`. Borra el texto del campo `pronto` de una tarea del ejemplo y vuelve a ejecutarlo: señala la tarea y no graba nada.
+Comprobación: `✓ Listo para el lunes` y tres archivos en `fichas/`. Borra el texto del campo `pronto` de una tarea del ejemplo y vuelve a ejecutarlo: señala la tarea y no graba nada.
 
 ### Paso 5 — La pantalla (🤖)
 
@@ -91,12 +91,12 @@ Comprobación: `✓ Pronto para a segunda` (Listo para el lunes) y tres archivos
 
 O usa la del kit: `cp ../kit/app/index.html ../kit/app/pagina.js app/`
 
-Comprobación: abre `app/index.html`, toca “Ver un ejemplo listo” y después “Ver los mensajes del lunes”. Aparecen Carla, Ana y Bruno.
+Comprobación: abre `app/index.html?l=es`, toca “Ver un ejemplo listo” y después “Ver los mensajes del lunes”. Aparecen Carla, Ana y Bruno.
 
 ### Paso 6 — El pedido para la IA (🧠)
 
 ```bash
-cp ../kit/prompts/planejar.md prompts/
+cp ../kit/prompts/planejar.es.md prompts/
 ```
 
 Pega el pedido en una IA, responde las preguntas y pega el plan en “Guardar o traer un plan”.

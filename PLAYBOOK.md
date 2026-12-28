@@ -34,7 +34,7 @@ meu-planejador/
 │   ├── pagina.js     a tela
 │   └── index.html    a página e o estilo
 ├── textos/           pt.json, en.json, es.json
-├── exemplo/          semana.json, gerado
+├── exemplo/          o exemplo em 3 idiomas, gerado
 ├── testes/           montar.mjs e motor.test.mjs
 ├── prompts/          planejar.md, o pedido para a IA
 └── conferir.mjs      as regras pelo terminal
@@ -71,7 +71,7 @@ Conferência: `node -e "const M=require('./app/motor.js');console.log(M.conferir
 Ou use os do kit: `cp ../kit/testes/*.mjs testes/ && cp ../kit/conferir.mjs .`
 
 ```bash
-node testes/montar.mjs                    # gera app/textos.js e exemplo/semana.json
+node testes/montar.mjs                    # gera app/textos.js e exemplo/
 node --test testes/motor.test.mjs
 ```
 

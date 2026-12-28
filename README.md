@@ -65,7 +65,7 @@ Pelo terminal, com Node.js 20 ou mais novo (testado com o 24, no Linux):
 
 ```bash
 node conferir.mjs exemplo/semana.json --fichas fichas              # grava uma mensagem por pessoa
-node conferir.mjs exemplo/semana.json --idioma en                  # recados em inglês (ou es)
+node conferir.mjs exemplo/semana.en.json --fichas fichas --idioma en   # o mesmo em inglês (ou es)
 ```
 
 Saída `0` = pronto para a segunda, `1` = falta alguma coisa (e nenhuma mensagem é gravada), `2` = arquivo ou opção errada.

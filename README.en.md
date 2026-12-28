@@ -15,7 +15,7 @@ You want to reach Monday with the week decided and everyone already working. Dom
 
 ## Ask your AI
 
-Copy the request in [`prompts/planejar.md`](prompts/planejar.md) and paste it into the AI you already use. It asks one thing at a time and gives you back the plan, ready to paste into the planner.
+Copy the request in [`prompts/planejar.en.md`](prompts/planejar.en.md) and paste it into the AI you already use. It asks one thing at a time and gives you back the plan, ready to paste into the planner.
 
 ## How much it costs
 
@@ -28,11 +28,11 @@ This kit helps you decide the week on Sunday and, on Monday, hand each person th
 | Piece | What it's for |
 |---|---|
 | `app/` | the planner: checks the plan, adds up the hours, writes the messages, helps when someone is out, and closes the week |
-| `prompts/planejar.md` | the request for your AI to ask the questions and put the plan together |
-| `exemplo/semana.json` | the made-up week of a sweet shop with three people |
+| `prompts/planejar.en.md` | the request for your AI to ask the questions and put the plan together |
+| `exemplo/semana.en.json` | the made-up week of a bakery with three people |
 | `conferir.mjs` | the same rules from the terminal, for the AI or a technician |
 | `testes/` | 19 tests of the rules |
-| `PLAYBOOK.md` | how to build the kit from scratch |
+| `PLAYBOOK.en.md` | how to build the kit from scratch |
 
 ## The process, from start to finish
 
@@ -40,7 +40,7 @@ Who does it: 🧠 you · ⚙️ the planner · 🤖 your AI (optional).
 
 | # | Step | Where | Who |
 |---|---|---|---|
-| 1 | Decide on one to three results for the week | app, “On Sunday” | 🧠 (or 🤖 with `prompts/planejar.md`) |
+| 1 | Decide on one to three results for the week | app, “On Sunday” | 🧠 (or 🤖 with `prompts/planejar.en.md`) |
 | 2 | Give each person a task, day, hours, starting point, and finish line | app, “On Sunday” | 🧠 |
 | 3 | Write the “if something goes wrong,” the time you stop, and your time off | app, “On Sunday” | 🧠 |
 | 4 | Check what's missing and the hours | app, side panel; or `node conferir.mjs plano.json` | ⚙️ |
@@ -59,13 +59,12 @@ git clone https://github.com/inematds/domingo-duro
 cd domingo-duro
 ```
 
-Open `app/index.html` in your browser. It works without a server and without internet (offline, only the font changes).
+Open `app/index.html?l=en` in your browser. It works without a server and without internet (offline, only the font changes).
 
 From the terminal, with Node.js 20 or newer (tested with 24, on Linux):
 
 ```bash
-node conferir.mjs exemplo/semana.json --fichas fichas              # saves one message per person
-node conferir.mjs exemplo/semana.json --idioma en                  # messages in English (or es)
+node conferir.mjs exemplo/semana.en.json --fichas fichas --idioma en   # saves one message per person
 ```
 
 Exit code `0` = ready for Monday, `1` = something is missing (and no message is saved), `2` = wrong file or option.
@@ -79,7 +78,7 @@ Exit code `0` = ready for Monday, `1` = something is missing (and no message is 
 
 ### Plan format
 
-See [`exemplo/semana.json`](exemplo/semana.json). The field names and the days (`seg` to `dom`) are in Portuguese in all three languages.
+See [`exemplo/semana.en.json`](exemplo/semana.en.json). The field names and the days (`seg` to `dom`) are in Portuguese in all three languages.
 
 ### Tests
 

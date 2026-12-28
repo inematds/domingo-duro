@@ -165,7 +165,8 @@
   "adiada": "Ficou para outra semana. Ela volta quando você fechar esta.",
   "trazerDeVolta": "Trazer de volta",
   "irNovas": "Ver as mensagens novas",
-  "mandeAgora": "Mande agora: a semana já começou"
+  "mandeAgora": "Mande agora: a semana já começou",
+  "semanaAcabou": "Esta semana já terminou: não mande. Feche-a em “No fim da semana”."
  },
  "exemplo": {
   "semana": "2027-01-04",

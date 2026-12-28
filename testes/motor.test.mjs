@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { juntos, exemplo } from './montar.mjs';
+import { juntos, exemplo, arquivo } from './montar.mjs';
 const M = createRequire(import.meta.url)('../app/motor.js');
 const raiz = fileURLToPath(new URL('../', import.meta.url));
 const T = Object.fromEntries(['pt', 'en', 'es'].map(l => [l, JSON.parse(readFileSync(join(raiz, 'textos', l + '.json'), 'utf8'))]));
@@ -89,6 +89,7 @@ test('mensagem refeita depois do dia de começar é para mandar agora', () => {
   const p = novo(), [carla, , bruno] = p.equipe;
   assert.equal(M.jaPassou(p, carla, new Date(2027, 0, 3)), false); assert.equal(M.jaPassou(p, carla, new Date(2027, 0, 4, 23)), false);
   assert.equal(M.jaPassou(p, carla, new Date(2027, 0, 5)), true); assert.equal(M.jaPassou(p, bruno, new Date(2027, 0, 5)), false); assert.equal(M.jaPassou(p, bruno, new Date(2027, 0, 6)), true);
+  assert.equal(M.terminou(p, new Date(2027, 0, 10, 23)), false); assert.equal(M.terminou(p, new Date(2027, 0, 11)), true);
 });
 test('quem está fora não trava o plano, não recebe mensagem nem tarefa', () => {
   const p = novo(); p.equipe[2].fora = true;
@@ -120,7 +121,7 @@ test('os três idiomas têm as mesmas chaves e todo recado tem texto', () => {
 });
 test('os arquivos gerados estão em dia', () => {
   assert.equal(readFileSync(join(raiz, 'app/textos.js'), 'utf8'), juntos());
-  assert.equal(readFileSync(join(raiz, 'exemplo/semana.json'), 'utf8'), exemplo());
+  for (const l of ['pt', 'en', 'es']) assert.equal(readFileSync(join(raiz, arquivo(l)), 'utf8'), exemplo(l), l);
 });
 test('terminal: grava uma mensagem por pessoa; plano incompleto não grava nada', () => {
   const d = mkdtempSync(join(tmpdir(), 'dd-')), ok = cli(join(raiz, 'exemplo/semana.json'), '--fichas', join(d, 'f'));

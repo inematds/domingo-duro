@@ -81,7 +81,7 @@
           try { await navigator.clipboard.writeText(m); b.textContent = '✓ ' + U.copiado; } catch (err) { const s = getSelection(); s.selectAllChildren(pre); b.textContent = U.copieMao; }
           setTimeout(() => { b.textContent = U.copiar; }, 2500);
         });
-        return h('article', { class: 'fic' }, h('h3', {}, e.nome), h('p', { class: 'nota nao-imprime', style: 'margin:-6px 0 12px' }, M.jaPassou(p, e, new Date()) ? U.mandeAgora : M.troca(U.mandeNa, { dia: T.dias[e.comeca] })), pre, b);
+        return h('article', { class: 'fic' }, h('h3', {}, e.nome), h('p', { class: 'nota nao-imprime', style: 'margin:-6px 0 12px' }, M.terminou(p, new Date()) ? U.semanaAcabou : M.jaPassou(p, e, new Date()) ? U.mandeAgora : M.troca(U.mandeNa, { dia: T.dias[e.comeca] })), pre, b);
       })));
   }
 

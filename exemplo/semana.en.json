@@ -1,0 +1,90 @@
+{
+ "semana": "2027-01-04",
+ "fim": [
+  "All orders delivered on the agreed day",
+  "New cake prices in the display case and on WhatsApp"
+ ],
+ "equipe": [
+  {
+   "nome": "Carla",
+   "horas": 30,
+   "comeca": "seg"
+  },
+  {
+   "nome": "Ana",
+   "horas": 30,
+   "comeca": "seg"
+  },
+  {
+   "nome": "Bruno",
+   "horas": 40,
+   "comeca": "ter"
+  }
+ ],
+ "tarefas": [
+  {
+   "dia": "seg",
+   "quem": "Carla",
+   "horas": 3,
+   "oque": "Set the new price for each cake",
+   "comece": "December's cost spreadsheet",
+   "pronto": "all 12 cakes have a price on the list"
+  },
+  {
+   "dia": "seg",
+   "quem": "Ana",
+   "horas": 2,
+   "oque": "Confirm this week's orders",
+   "comece": "the order with the closest date",
+   "pronto": "every customer has replied with a day and time"
+  },
+  {
+   "dia": "ter",
+   "quem": "Bruno",
+   "horas": 6,
+   "oque": "Bake the cake layers for Wednesday and Thursday",
+   "comece": "the list Ana confirmed on Monday",
+   "pronto": "all layers are wrapped and labeled"
+  },
+  {
+   "dia": "qua",
+   "quem": "Ana",
+   "horas": 4,
+   "oque": "Update prices in the display case and on WhatsApp",
+   "comece": "the list Carla finalized",
+   "pronto": "no old prices show anywhere"
+  },
+  {
+   "dia": "qui",
+   "quem": "Bruno",
+   "horas": 8,
+   "oque": "Assemble and decorate Friday's orders",
+   "comece": "the two-tier cake",
+   "pronto": "a photo of each cake is in the group chat"
+  },
+  {
+   "dia": "sex",
+   "quem": "Carla",
+   "horas": 4,
+   "oque": "Deliver Friday's orders",
+   "comece": "the farthest delivery",
+   "pronto": "every customer has received their order and paid"
+  }
+ ],
+ "seErrado": [
+  {
+   "se": "Bruno is out",
+   "entao": "Carla assembles the cakes and the new prices wait until another week"
+  },
+  {
+   "se": "we run out of chocolate",
+   "entao": "Ana buys some at the corner market and keeps the receipt"
+  }
+ ],
+ "espera": [
+  "Update the website photos"
+ ],
+ "apareceu": [],
+ "paro": "12:00",
+ "folga": "Wednesday afternoon"
+}
