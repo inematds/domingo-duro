@@ -486,6 +486,13 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 /* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
 .lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
 
+/* relato (#empreender) */
+.relato{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.relato-txt p{font-size:clamp(1.06rem,1.4vw,1.18rem);line-height:1.7;margin:0 0 1.1em}
+.relato-txt p:last-child{margin-bottom:0}
+.relato-txt .forte{font-weight:600;border-left:4px solid var(--fill);padding-left:18px}
+.relato-lado{display:grid;gap:16px}
+@media(max-width:900px){.relato{grid-template-columns:minmax(0,1fr);gap:26px}}
 /* sem cena própria: os desenhos usam o motor da página */
 </style>
 </head>
@@ -528,6 +535,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 <main id="conteudo">
 
+
+
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">What this kit is for</p>
 <p class="frase"><strong>You want to start Monday with the week decided and everyone already working.</strong> This free kit gives you three things:</p>
@@ -542,6 +551,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="analogia"><b>Like in everyday life:</b> it's like packing your suitcase the night before a trip. It takes some work at night, but in the morning you just walk out the door.</p>
 </div></div></section>
 
+
+
 <section id="quem"><div class="wrap">
 <p class="kicker">Where to start</p>
 <h2>Pick the sentence that sounds like you</h2>
@@ -553,6 +564,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <a class="mp" href="#parte-4"><img alt="Armchair with a closed laptop and a pair of sneakers on the floor" height="507" loading="lazy" src="../assets/quem-4.jpg" width="760"><span class="mp-n">4 · Rest</span><b>“I like what I do, and I don’t know when to stop.”</b><span class="mp-d">You will set an end time for Sunday and schedule your day off.</span></a>
 </div>
 </div></section>
+
+
 
 <section id="passos"><div class="wrap">
 <figure class="largo topo-sec"><img alt="Chart with the six parts of the weekly plan" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
@@ -592,11 +605,15 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 4 phases</p>
 <h2>What changes before, during and after a hard week?</h2>
 <p class="sub">Think of a storm. Before it, we work to protect ourselves. During it, we hold on and stay patient. After it, we make the most of what's left and what showed up. And in every phase, we rest.</p>
 <nav class="trilha" aria-label="The 4 phases"><a href="#parte-1">1. Before</a><a href="#parte-2">2. During</a><a href="#parte-3">3. After</a><a href="#parte-4">4. Rest</a></nav>
+
+
 
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
@@ -630,6 +647,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="guarde"><span>Remember this</span> A task with no start and no finish comes back to you as a question.</p>
 </article>
 
+
+
 <article class="parte" id="parte-2" aria-labelledby="p2h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p2h">What if the week goes off plan?</h3>
@@ -660,6 +679,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="analogia"><b>Like in everyday life:</b> in heavy rain on the highway, you slow down and keep going. You don't drive back home to plan the trip all over again.</p>
 <p class="guarde"><span>Remember this</span> Change the task, not the destination.</p>
 </article>
+
+
 
 <article class="parte" id="parte-3" aria-labelledby="p3h">
 <div class="p-topo"><div>
@@ -692,6 +713,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="guarde"><span>Remember this</span> Leftovers with no decision become dead weight.</p>
 </article>
 
+
+
 <article class="parte" id="parte-4" aria-labelledby="p4h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p4h">If I work on Sunday, when do I rest?</h3>
@@ -723,6 +746,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="guarde"><span>Remember this</span> Give up a piece of your Sunday, not the whole day or your time off.</p>
 </article>
 
+
+
 <div class="lado"><h3>The 4 phases side by side</h3>
 <div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Phase</th><th>When</th><th>What you decide</th><th>What comes out of it</th></tr></thead><tbody>
 <tr><th>1 · Before</th><td data-c="When">Sunday</td><td data-c="What you decide">how the week ends and who does what</td><td data-c="What comes out of it">each person's message</td></tr>
@@ -731,6 +756,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <tr><th>4 · Rest</th><td data-c="When">every week</td><td data-c="What you decide">when to stop and your time off</td><td data-c="What comes out of it">a Sunday with an end</td></tr>
 </tbody></table></div></div>
 </div></section>
+
+
 
 <section id="importantes"><div class="wrap">
 <p class="kicker">Key questions</p>
@@ -786,6 +813,46 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
+<section id="empreender"><div class="wrap">
+<p class="kicker">Starting a business</p>
+<h2>AI helps you open the business. Does it help you run it?</h2>
+<p class="sub" style="margin-bottom:30px">For people who love what they do, even the weekend counts. A first-person account from a longtime entrepreneur.</p>
+<div class="relato">
+<div class="relato-txt">
+<p>I can definitely relate to this! After so many years as an entrepreneur, weekends become just another part of life. And being able to step away from daily operations gives us a completely different perspective.</p>
+<p>I have lived through several tech revolutions, and I'm still deeply involved with technology, social media, and artificial intelligence. One of the most valuable lessons I've learned is how much we need to understand human behavior.</p>
+<p>Technology can change dramatically, but human nature stays surprisingly familiar. Ambition, greed, fear, trust, competition, relationships, expectations, and conflict are still part of running a business.</p>
+<p>That's one reason I want to share more of my experience as an entrepreneur, along with my technical knowledge.</p>
+<p>I believe AI will lead many companies to cut staff, and millions of people may find they have to become entrepreneurs out of necessity. Without prior experience, that shift could be extremely hard.</p>
+<p>AI can help you build a product, automate operations, create marketing campaigns, and even handle customer service. But understanding people, spotting real opportunities, managing risk, negotiating, dealing with setbacks, and building good judgment will still be essential.</p>
+<p class="forte">We're making it easier and easier to open a business, but that doesn't necessarily mean we're making it easier to become a successful entrepreneur.</p>
+<p>And I believe that difference deserves much more attention.</p>
+</div>
+<div class="relato-lado">
+<figure class="q-img"><img alt="New shop door standing open, with a ring of old keys in front" height="507" loading="lazy" src="../assets/empreender.jpg" width="760"></figure>
+<div class="bloco">
+<h3>Where AI can help</h3>
+<ul class="lista">
+<li><div><strong>Product</strong><span>build what you're going to sell.</span></div></li>
+<li><div><strong>Operations</strong><span>automate repetitive work.</span></div></li>
+<li><div><strong>Marketing and support</strong><span>create campaigns and even handle customer service.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What's still up to you</h3>
+<ul class="lista">
+<li><div><strong>People</strong><span>understand who works with you, who buys from you, and who negotiates with you.</span></div></li>
+<li><div><strong>Decisions</strong><span>find the real opportunity and weigh the risk.</span></div></li>
+<li><div><strong>Bad days</strong><span>deal with setbacks and build good judgment.</span></div></li>
+</ul>
+</div>
+</div>
+</div>
+<p class="analogia"><b>Where Domingo Duro fits in:</b> this planner helps with part of what's still up to you: planning the week, telling each person what's expected of them, and leaving a backup plan for surprises. The rest comes with practice.</p>
+</div></section>
+
 <section id="custos"><div class="wrap">
 <p class="kicker">How much it costs</p>
 <h2>The planner is free. Only AI help uses your account</h2>
@@ -805,6 +872,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </table>
 <p class="sub">The kit doesn't store a model name in any file: you're the one who chooses the AI, in the chat.</p>
 </div></section>
+
+
 
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you start</p>
@@ -830,6 +899,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
 <section id="kit"><div class="wrap">
 <p class="kicker">What's in the kit</p>
 <h2>Everything you get, in one list</h2>
@@ -850,6 +921,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ul></div>
 </div>
 </div></section>
+
+
 
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">Get the kit</p>
@@ -906,11 +979,17 @@ The days are: seg, ter, qua, qui, sex, sab, dom.</pre>
 </div>
 </div></div></section>
 
+
+
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Watch the project on video</h2>
 
+
+
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
 <!-- VIDEOS:FIM -->
 </div></section>
 
@@ -927,6 +1006,8 @@ The days are: seg, ter, qua, qui, sex, sab, dom.</pre>
 <p class="sub" style="font-size:.93rem">The tests prove that the planner does the math right. We haven't yet measured how much time it saves a real team.</p>
 </div></section>
 
+
+
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Questions</p>
 <h2>Questions before you start</h2>
@@ -939,6 +1020,8 @@ The days are: seg, ter, qua, qui, sex, sab, dom.</pre>
 <details><summary>Does it work for school or home?</summary><p>Yes. Put your family on the team, or just yourself. The message works the same way.</p></details>
 </div>
 </div></div></section>
+
+
 
 <section class="fecho"><div class="wrap">
 <h2>What about you: do you plan on Sunday or leave it for Monday?</h2>

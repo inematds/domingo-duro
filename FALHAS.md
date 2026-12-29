@@ -2,6 +2,7 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 29/12/2026 | sexto item no menu do guia derrubou o seletor de idioma para a segunda linha em 1366 px | menu fica com 5 itens; a seção nova abre por `#empreender` | prompt |
 | 28/12/2026 | recado de semana já encerrada dizia “Mande agora” | `terminou` no motor: avisa para não mandar | prompt |
 | 28/12/2026 | README e playbook em inglês e espanhol levavam ao pedido e ao exemplo em português | pedido e exemplo por idioma | prompt |
 | 28/12/2026 | quem faltou ficava sem tarefa e travava as mensagens dos outros | campo `fora` na equipe, ligado ao passar a tarefa | prompt |

@@ -486,6 +486,13 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 /* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
 .lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
 
+/* relato (#empreender) */
+.relato{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.relato-txt p{font-size:clamp(1.06rem,1.4vw,1.18rem);line-height:1.7;margin:0 0 1.1em}
+.relato-txt p:last-child{margin-bottom:0}
+.relato-txt .forte{font-weight:600;border-left:4px solid var(--fill);padding-left:18px}
+.relato-lado{display:grid;gap:16px}
+@media(max-width:900px){.relato{grid-template-columns:minmax(0,1fr);gap:26px}}
 /* sem cena própria: os desenhos usam o motor da página */
 </style>
 </head>
@@ -528,6 +535,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 <main id="conteudo">
 
+
+
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">Para qué sirve este kit</p>
 <p class="frase"><strong>Quieres llegar al lunes con la semana decidida y cada persona ya trabajando.</strong> Este kit gratuito trae tres cosas:</p>
@@ -542,6 +551,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="analogia"><b>Como en el día a día:</b> es dejar la maleta lista la víspera del viaje. Da trabajo por la noche, pero en la mañana solo sales de casa.</p>
 </div></div></section>
 
+
+
 <section id="quem"><div class="wrap">
 <p class="kicker">Por dónde empezar</p>
 <h2>Elige la frase que va contigo</h2>
@@ -553,6 +564,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <a class="mp" href="#parte-4"><img alt="Sillón con una laptop cerrada y un par de tenis en el piso" height="507" loading="lazy" src="../assets/quem-4.jpg" width="760"><span class="mp-n">4 · Descanso</span><b>“Me gusta lo que hago y no sé cuándo parar.”</b><span class="mp-d">Vas a fijar el final del domingo y tu día libre.</span></a>
 </div>
 </div></section>
+
+
 
 <section id="passos"><div class="wrap">
 <figure class="largo topo-sec"><img alt="Cuadro con las seis partes del plan de la semana" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
@@ -592,11 +605,15 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
 <section id="jeitos"><div class="wrap">
 <p class="kicker">Las 4 fases</p>
 <h2>¿Qué cambia antes, durante y después de la semana difícil?</h2>
 <p class="sub">Piensa en una tormenta. Antes, trabajamos para protegernos. Durante, resistimos y tenemos paciencia. Después, aprovechamos lo que quedó y lo que apareció. Y, en todas, descansamos.</p>
 <nav class="trilha" aria-label="Las 4 fases"><a href="#parte-1">1. Antes</a><a href="#parte-2">2. Durante</a><a href="#parte-3">3. Después</a><a href="#parte-4">4. Descanso</a></nav>
+
+
 
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
@@ -630,6 +647,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="guarde"><span>Recuerda esto</span> Una tarea sin inicio y sin final vuelve a ti como pregunta.</p>
 </article>
 
+
+
 <article class="parte" id="parte-2" aria-labelledby="p2h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p2h">¿Y cuando la semana se sale del plan?</h3>
@@ -662,6 +681,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="guarde"><span>Recuerda esto</span> Cambia la tarea, no el destino.</p>
 </article>
 
+
+
 <article class="parte" id="parte-3" aria-labelledby="p3h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p3h">¿Qué hago con lo que quedó pendiente y con lo que apareció?</h3>
@@ -692,6 +713,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="analogia"><b>Como en el día a día:</b> es como revisar el refrigerador el domingo. Ves qué todavía sirve, qué se congela y qué va a la basura, antes de hacer las compras.</p>
 <p class="guarde"><span>Recuerda esto</span> Lo que sobra y no se decide termina pesando.</p>
 </article>
+
+
 
 <article class="parte" id="parte-4" aria-labelledby="p4h">
 <div class="p-topo"><div>
@@ -724,6 +747,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="guarde"><span>Recuerda esto</span> Pierde un pedazo del domingo, no el domingo entero ni tu tiempo libre.</p>
 </article>
 
+
+
 <div class="lado"><h3>Las 4 fases lado a lado</h3>
 <div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Fase</th><th>Cuándo</th><th>Lo que decides</th><th>Lo que sale de ahí</th></tr></thead><tbody>
 <tr><th>1 · Antes</th><td data-c="Cuándo">domingo</td><td data-c="Lo que decides">cómo termina la semana y quién hace qué</td><td data-c="Lo que sale de ahí">el mensaje para cada persona</td></tr>
@@ -732,6 +757,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <tr><th>4 · Descanso</th><td data-c="Cuándo">cada semana</td><td data-c="Lo que decides">la hora de parar y tu día libre</td><td data-c="Lo que sale de ahí">un domingo con final</td></tr>
 </tbody></table></div></div>
 </div></section>
+
+
 
 <section id="importantes"><div class="wrap">
 <p class="kicker">Preguntas importantes</p>
@@ -787,6 +814,46 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
+<section id="empreender"><div class="wrap">
+<p class="kicker">Abrir y emprender</p>
+<h2>La IA te ayuda a abrir el negocio. ¿Y a ser su dueño?</h2>
+<p class="sub" style="margin-bottom:30px">Para quien disfruta lo que hace, hasta el fin de semana cuenta. Un relato en primera persona, de alguien que lleva muchos años emprendiendo.</p>
+<div class="relato">
+<div class="relato-txt">
+<p>¡Sin duda me identifico con esto! Después de tantos años como emprendedor, los fines de semana se vuelven una parte más de la vida. Y poder alejarse de las tareas diarias nos da una perspectiva completamente distinta.</p>
+<p>He vivido varias revoluciones tecnológicas y sigo muy metido en la tecnología, las redes sociales y la inteligencia artificial. Una de las lecciones más valiosas que aprendí es cuánto necesitamos entender el comportamiento humano.</p>
+<p>La tecnología puede cambiar drásticamente, pero la naturaleza humana sigue siendo sorprendentemente familiar. La ambición, la codicia, el miedo, la confianza, la competencia, las relaciones, las expectativas y los conflictos todavía son parte de dirigir un negocio.</p>
+<p>Esa es una de las razones por las que quiero compartir más de mi experiencia como emprendedor, junto con mis conocimientos técnicos.</p>
+<p>Creo que la IA llevará a muchas empresas a reducir su personal, y millones de personas podrían verse obligadas a emprender por necesidad. Sin experiencia previa, esa transición podría ser extremadamente difícil.</p>
+<p>La IA puede ayudarte a crear un producto, automatizar operaciones, hacer campañas de marketing e incluso manejar la atención al cliente. Pero entender a las personas, detectar oportunidades reales, manejar riesgos, negociar, enfrentar contratiempos y desarrollar buen juicio seguirá siendo esencial.</p>
+<p class="forte">Cada vez hacemos más fácil abrir un negocio, pero eso no significa necesariamente que estemos haciendo más fácil ser un emprendedor de éxito.</p>
+<p>Y creo que esa diferencia merece mucha más atención.</p>
+</div>
+<div class="relato-lado">
+<figure class="q-img"><img alt="Puerta nueva de una tienda abierta, con un manojo de llaves antiguas al frente" height="507" loading="lazy" src="../assets/empreender.jpg" width="760"></figure>
+<div class="bloco">
+<h3>En qué puede ayudar la IA</h3>
+<ul class="lista">
+<li><div><strong>Producto</strong><span>crear lo que vas a vender.</span></div></li>
+<li><div><strong>Operación</strong><span>automatizar lo que se repite.</span></div></li>
+<li><div><strong>Marketing y atención</strong><span>hacer campañas y hasta encargarse de la atención al cliente.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que sigue en tus manos</h3>
+<ul class="lista">
+<li><div><strong>Personas</strong><span>entender a quienes trabajan contigo, te compran y negocian contigo.</span></div></li>
+<li><div><strong>Decisiones</strong><span>encontrar la oportunidad real y medir el riesgo.</span></div></li>
+<li><div><strong>Días malos</strong><span>enfrentar el contratiempo y ganar buen juicio.</span></div></li>
+</ul>
+</div>
+</div>
+</div>
+<p class="analogia"><b>Dónde entra Domingo Duro:</b> este planificador te ayuda con una parte de lo que sigue en tus manos: decidir la semana, decirle a cada persona qué se espera de ella y dejar un plan para los imprevistos. El resto llega con la práctica.</p>
+</div></section>
+
 <section id="custos"><div class="wrap">
 <p class="kicker">Cuánto cuesta</p>
 <h2>El planificador es gratis. Solo la ayuda de la IA usa tu cuenta</h2>
@@ -806,6 +873,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </table>
 <p class="sub">El kit no guarda el nombre de ningún modelo en ningún archivo: tú eliges la IA, en la conversación.</p>
 </div></section>
+
+
 
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de empezar</p>
@@ -831,6 +900,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
 <section id="kit"><div class="wrap">
 <p class="kicker">Qué incluye el kit</p>
 <h2>Todo lo que recibes, en una lista</h2>
@@ -851,6 +922,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ul></div>
 </div>
 </div></section>
+
+
 
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">Toma el kit</p>
@@ -907,11 +980,17 @@ Los días son: seg, ter, qua, qui, sex, sab, dom.</pre>
 </div>
 </div></div></section>
 
+
+
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Mira el proyecto en video</h2>
 
+
+
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
 <!-- VIDEOS:FIM -->
 </div></section>
 
@@ -928,6 +1007,8 @@ Los días son: seg, ter, qua, qui, sex, sab, dom.</pre>
 <p class="sub" style="font-size:.93rem">Las pruebas demuestran que el planificador hace bien los cálculos. Todavía no medimos cuánto tiempo le ahorra a un equipo real.</p>
 </div></section>
 
+
+
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Preguntas</p>
 <h2>Preguntas antes de empezar</h2>
@@ -940,6 +1021,8 @@ Los días son: seg, ter, qua, qui, sex, sab, dom.</pre>
 <details><summary>¿Sirve para estudiar o para la casa?</summary><p>Sí, sirve. Pon en el equipo a tu familia o solo a ti. El mensaje funciona igual.</p></details>
 </div>
 </div></div></section>
+
+
 
 <section class="fecho"><div class="wrap">
 <h2>¿Y tú: planificas el domingo o lo dejas para el lunes?</h2>
