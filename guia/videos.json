@@ -1,0 +1,25 @@
+{
+ "versao": 1,
+ "videos": [
+  {
+   "id": "RmGh9GUDq24",
+   "titulo": "A tecnologia muda. As pessoas, não #shorts",
+   "data": "2026-12-30",
+   "canal": "",
+   "tipo": "short",
+   "formato": "9:16",
+   "idioma": "pt",
+   "fonte": "manual"
+  },
+  {
+   "id": "RC2vEPR1aW4",
+   "titulo": "Abrir um negócio ficou fácil. Ser empreendedor, não",
+   "data": "2026-12-30",
+   "canal": "",
+   "tipo": "relacionado",
+   "formato": "16:9",
+   "idioma": "pt",
+   "fonte": "manual"
+  }
+ ]
+}
